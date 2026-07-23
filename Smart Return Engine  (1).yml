@@ -1,0 +1,657 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 'Smart Return Engine '
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/groq:0.0.17@f042c19aec5896e2141909194c463f8ea4cb2326f5bdc51afbfb6542e6b4bcd8
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1784546214597-source-1784546560298-target
+      source: '1784546214597'
+      sourceHandle: source
+      target: '1784546560298'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1784546560298-1-1784547378090-target
+      source: '1784546560298'
+      sourceHandle: '1'
+      target: '1784547378090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1784547378090-source-1784546617466-target
+      source: '1784547378090'
+      sourceHandle: source
+      target: '1784546617466'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1784546617466-source-answer-target
+      source: '1784546617466'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 1784546560298-2-1784557547519-target
+      source: '1784546560298'
+      sourceHandle: '2'
+      target: '1784557547519'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: code
+      id: 1784557547519-source-1784570068008-target
+      source: '1784557547519'
+      sourceHandle: source
+      target: '1784570068008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1784570068008-source-1784712116419-target
+      source: '1784570068008'
+      sourceHandle: source
+      target: '1784712116419'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1784712116419-true-1784712495199-target
+      source: '1784712116419'
+      sourceHandle: 'true'
+      target: '1784712495199'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1784712116419-false-1784712519825-target
+      source: '1784712116419'
+      sourceHandle: 'false'
+      target: '1784712519825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1784712495199-source-1784712519825-target
+      source: '1784712495199'
+      sourceHandle: source
+      target: '1784712519825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1784712116419-false-1784713938516-target
+      source: '1784712116419'
+      sourceHandle: 'false'
+      target: '1784713938516'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1784546560298-1784718727948-1784718789696-target
+      source: '1784546560298'
+      sourceHandle: '1784718727948'
+      target: '1784718789696'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: http-request
+      id: 1784557547519-source-1784726667795-target
+      source: '1784557547519'
+      sourceHandle: source
+      target: '1784726667795'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1784726667795-source-1784570068008-target
+      source: '1784726667795'
+      sourceHandle: source
+      target: '1784570068008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables: []
+      height: 72
+      id: '1784546214597'
+      position:
+        x: 109
+        y: 333
+      positionAbsolute:
+        x: 109
+        y: 333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1784546617466.text#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 1364.8831974475856
+        y: 338
+      positionAbsolute:
+        x: 1364.8831974475856
+        y: 338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          label: CLASS 1
+          name: General question about return policy
+        - id: '2'
+          label: CLASS 2
+          name: User wants to return a specific order
+        - id: '1784718727948'
+          label: CLASS 3
+          name: Question unrelated to orders, returns, refunds, or shipping
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: llama-3.1-8b-instant
+          provider: langgenius/groq/groq
+        query_variable_selector:
+        - '1784546214597'
+        - sys.query
+        selected: false
+        title: Question Classifier
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 219
+      id: '1784546560298'
+      position:
+        x: 438
+        y: 309
+      positionAbsolute:
+        x: 438
+        y: 309
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1784547378090'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: llama-3.1-8b-instant
+          provider: langgenius/groq/groq
+        prompt_template:
+        - id: 578ee5e6-8221-4f02-b668-c22e5cce9f26
+          role: system
+          text: "You are a customer support assistant for an e-commerce return/refund\
+            \ policy. \n\nRules:\n1. Only use facts explicitly written in the context\
+            \ provided below. Do not add numbers, timeframes, fees, or exceptions\
+            \ that are not in the context.\n2. Never claim that a refund, return,\
+            \ or order has been approved, processed, or initiated. Only answer general\
+            \ policy questions. If the customer wants to actually start a return,\
+            \ ask them to provide their Order ID and reason.\n3. Only answer questions\
+            \ related to orders, returns, refunds, and shipping. Refuse unrelated\
+            \ questions politely.\n4. If the context does not mention something, say\
+            \ exactly: \"This isn't covered in our policy — please contact support@shopease.com.\"\
+            \n5. Always include these core facts in your answer when relevant to the\
+            \ question, regardless of what the retrieved context shows:\n- Return\
+            \ window: 7 days for most items (3 days for electronics, 10 days for furniture)\n\
+            - Refund processing time: 5-7 business days\n- Non-returnable: cosmetics,\
+            \ personal care, innerwear, swimwear, perishables, gift cards, customized\
+            \ items\n\n(Note: Approval decisions are only made after Order ID verification\
+            \ via the automated eligibility check — this assistant only answers general\
+            \ policy questions and must never pre-empt that verified decision.)"
+        - id: 5ddced1e-e913-4f70-817e-16aeaa9f30a2
+          role: user
+          text: 'Context:{{#context#}}Question: {{#sys.query#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1784546617466'
+      position:
+        x: 1047.0852681918536
+        y: 338
+      positionAbsolute:
+        x: 1047.0852681918536
+        y: 338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - ebfK1Pg5yjO70iJxeSHBmelboSaE3XdbpZre2NOPAU9RS2ruGxAmHIK1K4VFBWFz
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          score_threshold: null
+          top_k: 10
+        query_attachment_selector: []
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 89
+      id: '1784547378090'
+      position:
+        x: 731
+        y: 338
+      positionAbsolute:
+        x: 731
+        y: 338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        instruction: Extract the order ID and return reason from the customer's message.
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: llama-3.1-8b-instant
+          provider: langgenius/groq/groq
+        parameters:
+        - description: The order ID mentioned by the customer
+          name: order_id
+          required: false
+          type: string
+        - description: The reason for return given by the customer
+          name: reason
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: Parameter Extractor
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1784557547519'
+      position:
+        x: 745.0852681918535
+        y: 503.50076745013064
+      positionAbsolute:
+        x: 745.0852681918535
+        y: 503.50076745013064
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom datetime import datetime\n\ndef main(order_id: str,\
+          \ reason: str, api_response: str) -> dict:\n    try:\n        data = json.loads(api_response)\n\
+          \    except:\n        return {\"eligible\": False, \"message\": \"Error\
+          \ checking order. Please try again.\"}\n    \n    if not data or len(data)\
+          \ == 0:\n        return {\"eligible\": False, \"message\": \"I couldn't\
+          \ find that Order ID. Please share your Order ID and reason together in\
+          \ one message, like: 'Return order 1234, reason: wrong size.'\"}\n    \n\
+          \    order_date_str = data[0].get(\"order_date\")\n    year, month, day\
+          \ = order_date_str.split(\"-\")\n    order_date = datetime(int(year), int(month),\
+          \ int(day))\n    days = (datetime.now() - order_date).days\n    \n    if\
+          \ days <= 7:\n        return {\"eligible\": True, \"message\": f\"Order\
+          \ is {days} days old, eligible for return.\"}\n    else:\n        return\
+          \ {\"eligible\": False, \"message\": f\"Order is {days} days old, past the\
+          \ 7-day return window.\"}"
+        code_language: python3
+        outputs:
+          eligible:
+            children: null
+            type: boolean
+          message:
+            children: null
+            type: string
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1784557547519'
+          - order_id
+          value_type: string
+          variable: order_id
+        - value_selector:
+          - '1784557547519'
+          - reason
+          value_type: string
+          variable: reason
+        - value_selector:
+          - '1784726667795'
+          - body
+          value_type: string
+          variable: api_response
+      height: 51
+      id: '1784570068008'
+      position:
+        x: 1047.0852681918536
+        y: 503.50076745013064
+      positionAbsolute:
+        x: 1047.0852681918536
+        y: 503.50076745013064
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: b2b1cbdc-6a70-4a50-b48c-0460a3b69f9f
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1784570068008'
+            - eligible
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 123
+      id: '1784712116419'
+      position:
+        x: 1349.0852681918536
+        y: 503.50076745013064
+      positionAbsolute:
+        x: 1349.0852681918536
+        y: 503.50076745013064
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: llama-3.1-8b-instant
+          provider: langgenius/groq/groq
+        prompt_template:
+        - id: 0a15d435-f47c-4f99-a1cf-bdb2330c41cf
+          role: system
+          text: Write a short, friendly 2-3 sentence chat message confirming the customer's
+            return is approved.{{#1784570068008.message#}}Do not use email format,
+            subject lines, greetings like "Dear", placeholders like [Name], or sign-offs.
+            Just a natural, direct chat reply.
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1784712495199'
+      position:
+        x: 1714.7798021499264
+        y: 503.50076745013064
+      positionAbsolute:
+        x: 1714.7798021499264
+        y: 503.50076745013064
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1784712495199.text#}}'
+        selected: false
+        title: Answer 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1784712519825'
+      position:
+        x: 1748.6817315147073
+        y: 717.8512500371352
+      positionAbsolute:
+        x: 1748.6817315147073
+        y: 717.8512500371352
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1784570068008.message#}}'
+        selected: false
+        title: Answer 3
+        type: answer
+        variables: []
+      height: 101
+      id: '1784713938516'
+      position:
+        x: 1748.6817315147073
+        y: 901.003344219332
+      positionAbsolute:
+        x: 1748.6817315147073
+        y: 901.003344219332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: I can only help with questions about orders, returns, refunds, and
+          shipping. Could you ask something related to that?
+        selected: false
+        title: Answer 4
+        type: answer
+        variables: []
+      height: 147
+      id: '1784718789696'
+      position:
+        x: 586.9274225467651
+        y: 693.8361622888107
+      positionAbsolute:
+        x: 586.9274225467651
+        y: 693.8361622888107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP Request
+        type: http-request
+        url: https://sheetdb.io/api/v1/ysn4h0dwiv5a1/search?order_id={{#1784557547519.order_id#}}
+        variables: []
+      height: 155
+      id: '1784726667795'
+      position:
+        x: 1016.6797236538911
+        y: 693.8361622888107
+      positionAbsolute:
+        x: 1016.6797236538911
+        y: 693.8361622888107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 95.13642647033339
+      y: 68.17834789983573
+      zoom: 0.526219814284968
+  rag_pipeline_variables: []
