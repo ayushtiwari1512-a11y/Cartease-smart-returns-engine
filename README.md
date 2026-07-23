@@ -1,4 +1,5 @@
-        # CartEase — RAG-Powered Smart Returns Engine 🛒🤖 
+                                       # CartEase — RAG-Powered Smart Returns Engine 🛒🤖 
+
 Problem Statement
 As an AI Product Management intern, I evaluated and stress-tested the conversational AI support systems of Lenskart, Nykaa, boAt, Decathlon, and MakeMyTrip to understand the product trade-offs behind their chatbot experiences — how they balance UX, guardrails, retrieval quality, and reliability.
 
